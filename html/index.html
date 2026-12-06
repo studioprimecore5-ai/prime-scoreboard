@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prime Scoreboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="sb" class="sb hidden">
+  <div class="sb-glow"></div>
+  <div class="sb-header" id="sbHeader">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+      <div>
+        <h1 id="serverName">PRIME</h1>
+        <span id="subtitle">Scoreboard</span>
+      </div>
+    </div>
+    <div class="head-right">
+      <div class="players">
+        <i class="fa-solid fa-users"></i>
+        <span><b id="playerCount">0</b>/<span id="maxPlayers">0</span></span>
+      </div>
+      <button class="hbtn" id="btnSettings" title="Settings"><i class="fa-solid fa-gear"></i></button>
+      <button class="hbtn danger" id="btnClose" title="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+  <div class="mouse-tip"><i class="fa-solid fa-computer-mouse"></i> Press <span class="kbd sm" id="tipKey">INSERT</span> to unlock the mouse</div>
+  <div class="drag-hint"><i class="fa-solid fa-up-down-left-right"></i> Drag the header to move &middot; ESC to lock mouse</div>
+
+  <div class="sb-section">
+    <div class="sec-title"><i class="fa-solid fa-briefcase"></i> Active Jobs</div>
+    <div class="jobs" id="jobs"></div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sec-title"><i class="fa-solid fa-mask"></i> Robberies</div>
+    <div class="robs" id="robs"></div>
+  </div>
+
+  <div class="sb-footer">
+    <span><i class="fa-solid fa-id-card"></i> ID <b id="myId">0</b></span>
+    <span id="keyHint"></span>
+    <span id="cursorHint"></span>
+  </div>
+</div>
+
+<div id="settings" class="settings hidden">
+  <div class="st-header" id="stHeader">
+    <h2><i class="fa-solid fa-sliders"></i> Prime Scoreboard Settings</h2>
+    <button class="icon-btn" id="stClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="st-group">
+    <label>Theme Color</label>
+    <div class="color-row">
+      <input type="color" id="stColor">
+      <div class="swatches" id="swatches"></div>
+    </div>
+  </div>
+
+  <div class="st-group">
+    <label>Size <span class="val" id="scaleVal">100%</span></label>
+    <input type="range" id="stScale" min="60" max="150" step="5">
+  </div>
+
+  <div class="st-group">
+    <label>Glass Opacity <span class="val" id="opacityVal">70%</span></label>
+    <input type="range" id="stOpacity" min="20" max="100" step="5">
+  </div>
+
+  <div class="st-group">
+    <label>Position</label>
+    <div class="pos-grid" id="posGrid"></div>
+    <small>Or grab the scoreboard header with the mouse and drag it anywhere on the screen.</small>
+  </div>
+
+  <div class="st-group">
+    <label>Open Mode</label>
+    <div class="seg" id="modeSeg">
+      <button data-mode="toggle"><i class="fa-solid fa-toggle-on"></i> Press once</button>
+      <button data-mode="hold"><i class="fa-solid fa-hand-pointer"></i> Hold key</button>
+    </div>
+  </div>
+
+  <div class="st-group">
+    <label>Keys</label>
+    <div class="keys-row">
+      <div class="key-item"><span class="kbd" id="curKey">HOME</span><small>Open</small></div>
+      <div class="key-item"><span class="kbd" id="curCursorKey">INSERT</span><small>Mouse</small></div>
+    </div>
+    <small>To change keys: <b>ESC → Settings → Key Bindings → FiveM</b> → "Open Prime Scoreboard" / "Prime Scoreboard - Mouse"</small>
+  </div>
+
+  <div class="st-actions">
+    <button class="btn ghost" id="stReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+    <button class="btn" id="stSave"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
